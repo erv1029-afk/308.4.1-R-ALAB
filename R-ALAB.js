@@ -107,4 +107,20 @@ for (let i = 0; i < people.length; i++) {
 
 const averageAge = totalAge / people.length;
 console.log("Average Age:", averageAge);
+
 // Part 5: Full Circle
+function objectsToCSV(dataArray) {
+  if (!Array.isArray(dataArray) || dataArray.length === 0) {
+    return "";
+  }
+
+  const headers = Object.keys(dataArray[0]);
+  const csvRows = [headers.join(",")];
+
+  for (let obj of dataArray) {
+    const row = headers.map(header => obj[header]);
+    csvRows.push(row.join(","));
+  }
+
+  return csvRows.join("\n");
+}
